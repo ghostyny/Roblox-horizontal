@@ -2,14 +2,11 @@ name: build
 on: [push, workflow_dispatch]
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: brew install ldid make
-      - run: git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+      - uses: Randomblock1/theos-action@v1
       - run: |
-          export THEOS="$HOME/theos"
-          export PATH="$(brew --prefix make)/libexec/gnubin:$PATH"
           make FINALPACKAGE=1
           mkdir out
           find .theos -name "*.dylib" -exec cp {} out/ \;
